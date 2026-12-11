@@ -1,161 +1,252 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yakooooo</title>
-    <style>
-        :root {
-            --bg1: #0b1220;
-            --bg2: #111b33;
-            --card: rgba(255, 255, 255, 0.08);
-            --text: rgba(255, 255, 255, 0.92);
-            --muted: rgba(255, 255, 255, 0.78);
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html,
-        body {
-            height: 100%;
-        }
-
-        body {
-            margin: 0;
-            font-family:
-                ui-sans-serif,
-                system-ui,
-                -apple-system,
-                "Segoe UI",
-                Roboto,
-                "Helvetica Neue",
-                Arial,
-                "Noto Sans",
-                "Liberation Sans",
-                sans-serif;
-            color: var(--text);
-            background: radial-gradient(1200px 800px at 20% 20%, #233a7a 0%, transparent 55%),
-                radial-gradient(1000px 700px at 85% 30%, #7a2b6f 0%, transparent 55%),
-                linear-gradient(180deg, var(--bg1), var(--bg2));
-            display: grid;
-            place-items: center;
-            padding: 24px;
-        }
-
-        .card {
-            width: min(820px, 100%);
-            background: var(--card);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 28px;
-            box-shadow:
-                0 20px 60px rgba(0, 0, 0, 0.45),
-                inset 0 1px 0 rgba(255, 255, 255, 0.08);
-            padding: clamp(22px, 5vw, 44px);
-            text-align: center;
-            backdrop-filter: blur(10px);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .decor {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .decor img {
-            position: absolute;
-            width: 52px;
-            height: auto;
-            opacity: 0.65;
-            animation: floaty var(--dur, 12s) linear infinite;
-            transform: translate3d(0, 0, 0);
-            filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.25));
-        }
-
-        @keyframes floaty {
-            0% {
-                transform: translate(var(--x1, 0px), var(--y1, 0px)) rotate(0deg);
-            }
-            50% {
-                transform: translate(var(--x2, 180px), var(--y2, -120px)) rotate(180deg);
-            }
-            100% {
-                transform: translate(var(--x3, -160px), var(--y3, 140px)) rotate(360deg);
-            }
-        }
-
-        .content {
-            position: relative;
-            z-index: 1;
-        }
-
-        h1 {
-            margin: 0 0 10px;
-            font-size: clamp(44px, 8vw, 86px);
-            letter-spacing: 0.5px;
-            line-height: 1.02;
-        }
-
-        p {
-            margin: 0;
-            font-size: clamp(18px, 2.6vw, 28px);
-            color: var(--muted);
-        }
-
-        .sticker {
-            width: min(230px, 60vw);
-            margin: 22px auto 0;
-            display: grid;
-            place-items: center;
-            transform: rotate(-6deg);
-            filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.35));
-        }
-
-        .sticker img {
-            width: 100%;
-            height: auto;
-            display: block;
-            border-radius: 18px;
-        }
-
-        .hint {
-            margin-top: 18px;
-            font-size: 14px;
-            opacity: 0.8;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wi-Fi Gratuit — Connexion…</title>
+<meta name="description" content="Connexion au Wi-Fi gratuit en cours…">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: #fff;
+    background:
+      radial-gradient(900px 600px at 15% 15%, #3b2b7a 0%, transparent 55%),
+      radial-gradient(800px 600px at 90% 25%, #7a2b6f 0%, transparent 55%),
+      linear-gradient(180deg, #0b1220, #141d38);
+    display: grid; place-items: center;
+    padding: 20px; overflow-x: hidden;
+  }
+  .decor { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .decor img {
+    position: absolute; width: 54px; opacity: .55;
+    animation: floaty var(--dur,12s) ease-in-out infinite alternate;
+    filter: drop-shadow(0 10px 16px rgba(0,0,0,.3));
+  }
+  @keyframes floaty {
+    from { transform: translate(0,0) rotate(-14deg); }
+    to   { transform: translate(var(--dx,120px), var(--dy,-90px)) rotate(20deg); }
+  }
+  .card {
+    width: min(640px, 100%);
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 28px;
+    box-shadow: 0 24px 70px rgba(0,0,0,.5);
+    padding: clamp(24px, 6vw, 44px);
+    text-align: center; position: relative; z-index: 1;
+    backdrop-filter: blur(10px);
+  }
+  .statusbar {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; opacity: .85; margin-bottom: 22px; font-weight: 600;
+  }
+  .bars { display: inline-flex; gap: 3px; align-items: flex-end; margin-left: 6px; vertical-align: middle; }
+  .bars i { width: 4px; background: rgba(255,255,255,.25); border-radius: 2px; display: block; }
+  .bars i:nth-child(1){height:5px}.bars i:nth-child(2){height:8px}
+  .bars i:nth-child(3){height:11px}.bars i:nth-child(4){height:14px}
+  .bars.dead i { background: #ff4757; animation: blink .5s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: .25; } }
+  .wifi { font-size: 64px; line-height: 1; animation: pulse 1s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform: scale(1.12); opacity: .7; } }
+  h1 { margin: 14px 0 8px; font-size: clamp(34px, 8vw, 58px); line-height: 1.05; }
+  .sub { margin: 0; font-size: clamp(16px, 4vw, 21px); color: rgba(255,255,255,.82); min-height: 1.4em; }
+  .progress {
+    height: 16px; border-radius: 99px; margin: 26px 0 8px;
+    background: rgba(255,255,255,.14); overflow: hidden;
+  }
+  .progress > div {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, #2ed573, #ffa502, #ff4757);
+    border-radius: 99px; transition: width .35s ease;
+  }
+  .pct { font-weight: 800; font-size: 20px; }
+  .hidden { display: none !important; }
+  .reveal h1 { animation: shake .5s ease-in-out 3; }
+  @keyframes shake {
+    0%,100% { transform: translateX(0) rotate(0); }
+    25% { transform: translateX(-7px) rotate(-1.5deg); }
+    75% { transform: translateX(7px) rotate(1.5deg); }
+  }
+  .sticker {
+    width: min(240px, 62vw); margin: 18px auto 4px; display: block;
+    transform: rotate(-6deg);
+    filter: drop-shadow(0 18px 28px rgba(0,0,0,.4));
+    animation: wiggle 1.6s ease-in-out infinite;
+  }
+  @keyframes wiggle {
+    0%,100% { transform: rotate(-6deg) translateY(0); }
+    50% { transform: rotate(-2deg) translateY(-9px); }
+  }
+  .verdict {
+    display: inline-block; margin-top: 14px; padding: 8px 16px;
+    border: 2px dashed #ff4757; color: #ff6b81; border-radius: 12px;
+    font-weight: 800; letter-spacing: 1px; transform: rotate(-3deg);
+    text-transform: uppercase; font-size: 14px;
+  }
+  .btn-zone { position: relative; min-height: 120px; margin-top: 26px; }
+  button {
+    font: inherit; font-weight: 800; cursor: pointer; border: 0;
+    border-radius: 99px; padding: 15px 26px; font-size: 17px;
+    transition: transform .15s ease, left .18s ease, top .18s ease;
+  }
+  #buy {
+    background: linear-gradient(90deg, #2ed573, #1e90ff); color: #fff;
+    box-shadow: 0 12px 30px rgba(46,213,115,.35);
+    position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  #plea {
+    background: rgba(255,255,255,.14); color: #fff;
+    position: absolute; left: 50%; top: 64px; transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  .taunt { min-height: 1.5em; margin-top: 14px; font-weight: 700; color: #ffd32a; }
+  .hint { margin-top: 18px; font-size: 14px; opacity: .75; }
+  .rain { position: fixed; top: -70px; width: 52px; pointer-events: none; z-index: 5;
+          animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(115vh) rotate(540deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: .01s !important; animation-iteration-count: 1 !important; }
+  }
+</style>
 </head>
 <body>
-    <div class="decor" aria-hidden="true">
-        <img src="./rire.png" alt="" style="left: 6%; top: 18%; --dur: 11s; --x1: 0px; --y1: 0px; --x2: 160px; --y2: 40px; --x3: -120px; --y3: 120px;" />
-        <img src="./rire.png" alt="" style="left: 78%; top: 14%; --dur: 14s; --x1: 0px; --y1: 0px; --x2: -200px; --y2: 90px; --x3: 120px; --y3: -80px;" />
-        <img src="./rire.png" alt="" style="left: 84%; top: 70%; --dur: 12s; --x1: 0px; --y1: 0px; --x2: -160px; --y2: -120px; --x3: -40px; --y3: 80px;" />
-        <img src="./rire.png" alt="" style="left: 16%; top: 72%; --dur: 16s; --x1: 0px; --y1: 0px; --x2: 210px; --y2: -140px; --x3: -160px; --y3: -20px;" />
-        <img src="./rire.png" alt="" style="left: 46%; top: 8%; --dur: 13s; --x1: 0px; --y1: 0px; --x2: 120px; --y2: 140px; --x3: -90px; --y3: 60px;" />
-        <img src="./rire.png" alt="" style="left: 52%; top: 78%; --dur: 15s; --x1: 0px; --y1: 0px; --x2: -110px; --y2: -130px; --x3: 150px; --y3: -40px;" />
-        <img src="./rire.png" alt="" style="left: 30%; top: 26%; --dur: 10s; --x1: 0px; --y1: 0px; --x2: 220px; --y2: -40px; --x3: -180px; --y3: 90px;" />
-        <img src="./rire.png" alt="" style="left: 92%; top: 34%; --dur: 17s; --x1: 0px; --y1: 0px; --x2: -260px; --y2: 120px; --x3: 80px; --y3: -140px;" />
-        <img src="./rire.png" alt="" style="left: 8%; top: 46%; --dur: 13s; --x1: 0px; --y1: 0px; --x2: 140px; --y2: -160px; --x3: 60px; --y3: 140px;" />
-        <img src="./rire.png" alt="" style="left: 66%; top: 46%; --dur: 11s; --x1: 0px; --y1: 0px; --x2: -120px; --y2: -180px; --x3: 190px; --y3: 40px;" />
-        <img src="./rire.png" alt="" style="left: 38%; top: 90%; --dur: 18s; --x1: 0px; --y1: 0px; --x2: 160px; --y2: -220px; --x3: -210px; --y3: -70px;" />
-        <img src="./rire.png" alt="" style="left: 60%; top: 22%; --dur: 12s; --x1: 0px; --y1: 0px; --x2: -80px; --y2: 200px; --x3: -220px; --y3: -110px;" />
+<div class="decor" aria-hidden="true">
+  <img src="./rire.png" alt="" style="left:5%;top:16%;--dur:11s;--dx:150px;--dy:50px">
+  <img src="./rire.png" alt="" style="left:80%;top:12%;--dur:14s;--dx:-180px;--dy:90px">
+  <img src="./rire.png" alt="" style="left:86%;top:68%;--dur:12s;--dx:-140px;--dy:-110px">
+  <img src="./rire.png" alt="" style="left:12%;top:74%;--dur:16s;--dx:190px;--dy:-120px">
+  <img src="./rire.png" alt="" style="left:46%;top:6%;--dur:13s;--dx:110px;--dy:130px">
+  <img src="./rire.png" alt="" style="left:58%;top:82%;--dur:15s;--dx:-100px;--dy:-120px">
+  <img src="./rire.png" alt="" style="left:28%;top:30%;--dur:10s;--dx:200px;--dy:-40px">
+  <img src="./rire.png" alt="" style="left:70%;top:44%;--dur:11s;--dx:-110px;--dy:-160px">
+</div>
+
+<main class="card">
+  <div class="statusbar">
+    <span>📶 Wi-Fi_Gratuit_5G <span class="bars" id="bars"><i></i><i></i><i></i><i></i></span></span>
+    <span>Solde : 0 F</span>
+  </div>
+
+  <!-- Phase 1 : le faux chargement -->
+  <section id="loading">
+    <div class="wifi">📶</div>
+    <h1>Wi-Fi gratuit trouvé !</h1>
+    <p class="sub" id="step">Connexion au réseau…</p>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="pct" id="pct">0%</div>
+    <p class="hint">Ne fermez pas cette page, internet arrive…</p>
+  </section>
+
+  <!-- Phase 2 : la chute -->
+  <section id="reveal" class="reveal hidden">
+    <h1>Yakooooo 😂</h1>
+    <p class="sub">Tu peux pas acheter forfait ?<br>C'est décevant…</p>
+    <img class="sticker" src="./sticker-enfant-bebe-leopard-removebg-preview.png" alt="Sticker bébé léopard qui juge">
+    <div><span class="verdict">Scanneur de Wi-Fi détecté</span></div>
+
+    <div class="btn-zone" id="zone">
+      <button id="buy" type="button">💸 Acheter un forfait</button>
+      <button id="plea" type="button">🙏 Pitié, juste le Wi-Fi</button>
     </div>
-    <main class="card" role="main">
+    <p class="taunt" id="taunt"></p>
+    <p class="hint">Partage ce QR code à un autre scanneur de Wi-Fi 😏</p>
+  </section>
+</main>
 
-        <div class="content">
-            <h1>Yakooooo</h1>
-            <p>Tu peux pas acheter forfait ? C'est décevant</p>
+<script>
+  const steps = [
+    [12, "Connexion au réseau…"],
+    [34, "Vérification du mot de passe…"],
+    [57, "Mot de passe accepté : 12345678 😏"],
+    [78, "Attribution d'une adresse IP…"],
+    [93, "Presque fini, tiens bon…"],
+    [99, "99%… encore un petit effort…"],
+    [99, "Toujours 99%… c'est normal, patiente…"],
+    [100, "Connexion établie ! 🎉"]
+  ];
+  const bar = document.getElementById('bar');
+  const pct = document.getElementById('pct');
+  const step = document.getElementById('step');
+  let i = 0;
+  const tick = () => {
+    if (i < steps.length) {
+      const [p, label] = steps[i++];
+      bar.style.width = p + '%';
+      pct.textContent = p + '%';
+      step.textContent = label;
+      setTimeout(tick, p === 99 ? 1500 : 650);
+    } else {
+      setTimeout(reveal, 700);
+    }
+  };
+  setTimeout(tick, 500);
 
-            <div class="sticker" aria-hidden="true">
-                <img src="./sticker-enfant-bebe-leopard-removebg-preview.png" alt="Sticker" />
-            </div>
+  function reveal() {
+    document.getElementById('loading').classList.add('hidden');
+    document.getElementById('reveal').classList.remove('hidden');
+    document.getElementById('bars').classList.add('dead');
+    document.title = 'Yakooooo 😂';
+    if (navigator.vibrate) navigator.vibrate([120, 60, 120, 60, 250]);
+    rain();
+  }
 
-            <div class="hint">Scanneur de WIFI comme ça</div>
-        </div>
-    </main>
+  function rain() {
+    for (let n = 0; n < 26; n++) {
+      const img = document.createElement('img');
+      img.src = './rire.png';
+      img.className = 'rain';
+      img.style.left = Math.random() * 96 + 'vw';
+      img.style.animationDuration = (2.2 + Math.random() * 2.4) + 's';
+      img.style.animationDelay = (Math.random() * 1.4) + 's';
+      document.body.appendChild(img);
+      setTimeout(() => img.remove(), 6500);
+    }
+  }
+
+  // Le bouton "Acheter un forfait" fuit le doigt
+  const buy = document.getElementById('buy');
+  const zone = document.getElementById('zone');
+  const taunt = document.getElementById('taunt');
+  const taunts = [
+    "Raté ! Le forfait est plus rapide que toi 😂",
+    "Encore raté… le solde pleure.",
+    "Tu cours après le forfait, mais c'est le Wi-Fi qui te court après.",
+    "À ce rythme, le forfait va t'acheter, toi.",
+    "Bon. On a compris. Tu veux juste le Wi-Fi gratuit. 🙄"
+  ];
+  let dodges = 0;
+  function dodge(e) {
+    e.preventDefault();
+    const z = zone.getBoundingClientRect();
+    const b = buy.getBoundingClientRect();
+    const maxX = Math.max(0, z.width - b.width);
+    buy.style.left = Math.random() * maxX + 'px';
+    buy.style.top = Math.random() * 62 + 'px';
+    buy.style.transform = 'none';
+    taunt.textContent = taunts[Math.min(dodges++, taunts.length - 1)];
+    if (navigator.vibrate) navigator.vibrate(40);
+  }
+  buy.addEventListener('pointerenter', dodge);
+  buy.addEventListener('click', dodge);
+  buy.addEventListener('touchstart', dodge, { passive: false });
+
+  const pleas = [
+    "Non. 😌",
+    "Toujours non.",
+    "Le Wi-Fi gratuit, c'est chez le voisin, pas ici.",
+    "Tu insistes ? Yakooooo 😂",
+    "Dernier mot : achète. un. forfait."
+  ];
+  let pleaCount = 0;
+  document.getElementById('plea').addEventListener('click', () => {
+    taunt.textContent = pleas[Math.min(pleaCount++, pleas.length - 1)];
+    if (navigator.vibrate) navigator.vibrate([60, 40, 60]);
+    if (pleaCount === 3) rain();
+  });
+</script>
 </body>
 </html>
